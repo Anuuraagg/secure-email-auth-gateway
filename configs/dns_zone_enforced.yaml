@@ -1,0 +1,56 @@
+stage: enforced
+description: Enforced DMARC p=reject phase with strict DKIM and SPF alignment after validation.
+domains:
+  securecorp.example:
+    a_records:
+    - 198.51.100.10
+    aaaa_records:
+    - 2001:db8:10::10
+    mx_records:
+    - preference: 10
+      exchange: mx1.securecorp.example
+    txt_records:
+      securecorp.example:
+      - v=spf1 ip4:198.51.100.10 ip4:198.51.100.64/28 ip6:2001:db8:10::/48 include:_spf.cloudmailer.example -all
+      mail2026._domainkey.securecorp.example:
+      - v=DKIM1; k=rsa; t=s; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7+6xK44agHvqmNrQOrJXA6sXH9phBXvoZKyHV8hqL75BeX+uEyjqFaN8/tQoVdd2lfh9EO/NIrm9G0qfnPLHbsGAD2KiXJI5KIMiUhG2fwFnJGfYg18EbincKjy0gtmHVZdEIC4Nx92UCeT13t7RuXaAagdhNIFuHLs0MJKsblZTaE6HkZGoOfIgvh2Bnn75kUgRp0tBVD0GMmER+4HmEHvVZ6c4TpsvvYgm725WjdP83j3b6XujvnpcXPtaQDmYPO/fhWxYc6A0yxECL/1PELwQkgf3yGVYsLkQvjYDSk1M/8R/PdywCZjGsXXHU+UomlQ/KrISl1YgWKH/a7rwkQIDAQAB
+      _dmarc.securecorp.example:
+      - v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s; pct=100; fo=1; rua=mailto:dmarc-rua@securecorp.example; ruf=mailto:dmarc-ruf@securecorp.example
+  mx1.securecorp.example:
+    a_records:
+    - 198.51.100.10
+    aaaa_records:
+    - 2001:db8:10::10
+    mx_records: []
+    txt_records: {}
+  _spf.cloudmailer.example:
+    a_records: []
+    aaaa_records: []
+    mx_records: []
+    txt_records:
+      _spf.cloudmailer.example:
+      - v=spf1 ip4:198.51.100.128/28 -all
+  promo-mailer.example:
+    a_records:
+    - 203.0.113.55
+    aaaa_records: []
+    mx_records:
+    - preference: 10
+      exchange: mx.promo-mailer.example
+    txt_records:
+      promo-mailer.example:
+      - v=spf1 ip4:203.0.113.55 -all
+      s1._domainkey.promo-mailer.example:
+      - v=DKIM1; k=rsa; t=s; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7+6xK44agHvqmNrQOrJXA6sXH9phBXvoZKyHV8hqL75BeX+uEyjqFaN8/tQoVdd2lfh9EO/NIrm9G0qfnPLHbsGAD2KiXJI5KIMiUhG2fwFnJGfYg18EbincKjy0gtmHVZdEIC4Nx92UCeT13t7RuXaAagdhNIFuHLs0MJKsblZTaE6HkZGoOfIgvh2Bnn75kUgRp0tBVD0GMmER+4HmEHvVZ6c4TpsvvYgm725WjdP83j3b6XujvnpcXPtaQDmYPO/fhWxYc6A0yxECL/1PELwQkgf3yGVYsLkQvjYDSk1M/8R/PdywCZjGsXXHU+UomlQ/KrISl1YgWKH/a7rwkQIDAQAB
+      _dmarc.promo-mailer.example:
+      - v=DMARC1; p=reject; adkim=s; aspf=s; pct=100
+  billing.securecorp.example:
+    a_records:
+    - 198.51.100.20
+    aaaa_records: []
+    mx_records: []
+    txt_records:
+      billing.securecorp.example:
+      - v=spf1 ip4:198.51.100.20 -all
+      bill2026._domainkey.billing.securecorp.example:
+      - v=DKIM1; k=rsa; t=s; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7+6xK44agHvqmNrQOrJXA6sXH9phBXvoZKyHV8hqL75BeX+uEyjqFaN8/tQoVdd2lfh9EO/NIrm9G0qfnPLHbsGAD2KiXJI5KIMiUhG2fwFnJGfYg18EbincKjy0gtmHVZdEIC4Nx92UCeT13t7RuXaAagdhNIFuHLs0MJKsblZTaE6HkZGoOfIgvh2Bnn75kUgRp0tBVD0GMmER+4HmEHvVZ6c4TpsvvYgm725WjdP83j3b6XujvnpcXPtaQDmYPO/fhWxYc6A0yxECL/1PELwQkgf3yGVYsLkQvjYDSk1M/8R/PdywCZjGsXXHU+UomlQ/KrISl1YgWKH/a7rwkQIDAQAB
