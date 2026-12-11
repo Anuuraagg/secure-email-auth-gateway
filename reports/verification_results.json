@@ -1,0 +1,106 @@
+{
+  "generated_at": "2026-12-10T12:02:55.505573+00:00",
+  "domain": "securecorp.example",
+  "dkim_selector": "mail2026",
+  "dkim_key_bits": 2048,
+  "dkim_dns_fqdn": "mail2026._domainkey.securecorp.example",
+  "spf_record": "v=spf1 ip4:198.51.100.10 ip4:198.51.100.64/28 ip6:2001:db8:10::/48 include:_spf.cloudmailer.example -all",
+  "dmarc_monitoring_record": "v=DMARC1; p=none; sp=none; adkim=r; aspf=r; pct=100; fo=1; rua=mailto:dmarc-rua@securecorp.example; ruf=mailto:dmarc-ruf@securecorp.example",
+  "dmarc_enforced_record": "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s; pct=100; fo=1; rua=mailto:dmarc-rua@securecorp.example; ruf=mailto:dmarc-ruf@securecorp.example",
+  "scenarios": {
+    "monitoring": {
+      "legitimate_signed": {
+        "file": "01_legitimate_signed.eml",
+        "spf": "pass",
+        "dkim": "pass",
+        "dmarc": "pass",
+        "disposition": "none",
+        "gateway_action": "ACCEPT",
+        "risk_score": 0
+      },
+      "spoofed_spf_fail": {
+        "file": "02_spoofed_spf_fail.eml",
+        "spf": "fail",
+        "dkim": "none",
+        "dmarc": "fail",
+        "disposition": "none",
+        "gateway_action": "ACCEPT",
+        "risk_score": 85
+      },
+      "tampered_body_dkim": {
+        "file": "03_tampered_body_dkim.eml",
+        "spf": "fail",
+        "dkim": "fail",
+        "dmarc": "fail",
+        "disposition": "none",
+        "gateway_action": "REJECT",
+        "risk_score": 100
+      },
+      "unaligned_phish": {
+        "file": "04_unaligned_phish.eml",
+        "spf": "pass",
+        "dkim": "pass",
+        "dmarc": "fail",
+        "disposition": "none",
+        "gateway_action": "ACCEPT",
+        "risk_score": 35
+      },
+      "external_headers_only": {
+        "file": "05_external_headers.txt",
+        "spf": "pass",
+        "dkim": "neutral",
+        "dmarc": "pass",
+        "disposition": "none",
+        "gateway_action": "ACCEPT",
+        "risk_score": 5
+      }
+    },
+    "enforced": {
+      "legitimate_signed": {
+        "file": "01_legitimate_signed.eml",
+        "spf": "pass",
+        "dkim": "pass",
+        "dmarc": "pass",
+        "disposition": "none",
+        "gateway_action": "ACCEPT",
+        "risk_score": 0
+      },
+      "spoofed_spf_fail": {
+        "file": "02_spoofed_spf_fail.eml",
+        "spf": "fail",
+        "dkim": "none",
+        "dmarc": "fail",
+        "disposition": "reject",
+        "gateway_action": "REJECT",
+        "risk_score": 85
+      },
+      "tampered_body_dkim": {
+        "file": "03_tampered_body_dkim.eml",
+        "spf": "fail",
+        "dkim": "fail",
+        "dmarc": "fail",
+        "disposition": "reject",
+        "gateway_action": "REJECT",
+        "risk_score": 100
+      },
+      "unaligned_phish": {
+        "file": "04_unaligned_phish.eml",
+        "spf": "pass",
+        "dkim": "pass",
+        "dmarc": "fail",
+        "disposition": "reject",
+        "gateway_action": "REJECT",
+        "risk_score": 35
+      },
+      "external_headers_only": {
+        "file": "05_external_headers.txt",
+        "spf": "pass",
+        "dkim": "neutral",
+        "dmarc": "pass",
+        "disposition": "none",
+        "gateway_action": "ACCEPT",
+        "risk_score": 5
+      }
+    }
+  }
+}
