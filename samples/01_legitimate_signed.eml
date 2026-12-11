@@ -1,0 +1,21 @@
+Return-Path: <bounce@securecorp.example>
+Received: from mail1.securecorp.example (mail1.securecorp.example [198.51.100.10])
+	by mx-gw.securecorp.example with ESMTPS; Wed, 09 Dec 2026 10:00:02 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=securecorp.example; s=mail2026; t=1765274400; h=from:to:subject:date:message-id:mime-version:content-type; bh=1SHysF++EKYUjJ/XqZBbRtSPPrJn36ACL8Syw0ONO9Q=; b=TCj66BL7BCrFGO5cjmMotcSGAmzVEntGDOYIS62cZK10dh+9Cmfnor2k/1zvefpp
+	k5x7+kIj95bmFAtmOtdktkUbRMo+Kn4sWfb2Xm0h1OjgktoRrtGc5LzluxJZnuYH
+	XBJcUe0pk7puDZs5btr4G+odaV9RrVHnFMGbyUzZ1slo6oGRFWc/AeO4RbUyosTU
+	kuKgZhRJ/gBGRfqYsiFFUHkyYPt9EEmLDhHg7CP9MoNWjwp3Eaco1SR+7KeMiytB
+	J5t39fHG0v5rhmo1L+cCRq8GvH9pQX0GzeP0iKBwBN45s2AVNEgafuE7TGAHG0nj
+	Q6Hw8qrdCwPQ5thqzL9tbQ==
+From: Security Operations <security@securecorp.example>
+To: Alice <alice@partner.example>
+Subject: Quarterly Security Patch Window
+Date: Wed, 09 Dec 2026 10:00:00 +0000
+Message-ID: <sec-20261209-01@securecorp.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hello Alice,
+Please note our scheduled maintenance window is Saturday 02:00 UTC.
+Regards,
+SecureCorp SecOps

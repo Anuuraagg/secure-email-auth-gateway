@@ -1,0 +1,16 @@
+Return-Path: <billing@securecorp.example>
+Received: from relay.compromised.example ([203.0.113.99])
+	by mx-gw.securecorp.example with ESMTP; Wed, 09 Dec 2026 10:31:00 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=securecorp.example; s=mail2026; t=1765276200; h=from:to:subject:date:message-id; bh=YeUsEQ0xjDOmV7WcbLNbNF6HXkIfQ/ICg0tllTCjSm0=; b=F1o8rS84Uc2O6dF5OI2//B5hVW0ACTinSmYDIc3s/OtA+gIlCpxKAU69/4LLab1T
+	38eQPm3XuPzZEENX8l/9bDGyEI6pFPleHa+f2gfZU3zCcxQj79vgCdiaFc1f9JvP
+	gJVRYErIaIaiHFuovWCrihL8bjN0uLNkADVLVHndUSh2YI8+TtSHveUvR1vJGC8f
+	/epg8EEnxgVK6gFQ3jLq6MvhZ1OOIrP+PGcd3f7di/er+87E/L+8USZTSBJFkcym
+	BXHHhZQ1gRJqO2MzmsNdxqZFZ6VJjJZ8xk/aJlmqes36eyk14sq0hIOHudrD2Uk/
+	N4UpOeNYLEMgVQRTXh4Lsw==
+From: Billing Desk <billing@securecorp.example>
+To: Vendor AP <ap@supplier.example>
+Subject: Updated Invoice Settlement Details
+Date: Wed, 09 Dec 2026 10:30:00 +0000
+Message-ID: <inv-20261209-03@securecorp.example>
+
+Please remit payment to SecureCorp Account #9999-8888-ATTACKER.

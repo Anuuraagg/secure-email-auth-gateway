@@ -1,0 +1,16 @@
+Return-Path: <bounce@promo-mailer.example>
+Received: from mail.promo-mailer.example ([203.0.113.55])
+	by mx-gw.securecorp.example with ESMTPS; Wed, 09 Dec 2026 10:45:05 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=promo-mailer.example; s=s1; t=1765277100; h=from:to:subject:date:message-id; bh=hrmaMzZC0MpeEH26lSnTS2B0/tzb+ZcA4KuiGawtS6M=; b=Sjb8vM68jAXs8Z/XFzYxDVkMm9LysVCkeuJkEy/E3X8UdUQ6jq6d9Hvw2b7/WaNM
+	1bTFrO/CDEZOyJGsVzbZJMQX/k/hy6uNlCUEyOocSRE78+FH++9FB3n2iwC4DK7w
+	QRZv2g8dnnLhI7oma4z7Ue2r67JDkJVTq/lZ0a8WnWe5/MmrWMnBcthPPO6+oFUk
+	uTBojYWZzztPNpy6gqZ0I4sPneBDwaSgWiqyZE7rbrhruH5Pggr23N9BPW4sYbJR
+	pDWU/6GZRcc1m27JM+cZ0CYAoR+EEX306zZtdQxEFjskxUr6iC1N851VBP/sLtCd
+	sYX6DyJs7cHHMLETQNeoIA==
+From: SecureCorp IT Helpdesk <support@securecorp.example>
+To: Employee <user@securecorp.example>
+Subject: Mandatory Password Reset Required
+Date: Wed, 09 Dec 2026 10:45:00 +0000
+Message-ID: <phish-04@promo-mailer.example>
+
+Your corporate password expires in 2 hours. Click https://login.promo-mailer.example/reset

@@ -1,0 +1,10 @@
+Return-Path: <ceo@securecorp.example>
+Received: from unknown-vps.attacker.example ([203.0.113.99])
+	by mx-gw.securecorp.example with ESMTP; Wed, 09 Dec 2026 10:15:00 +0000
+From: Chief Executive <ceo@securecorp.example>
+To: Finance Team <finance@securecorp.example>
+Subject: URGENT Wire Transfer Needed Today
+Date: Wed, 09 Dec 2026 10:15:00 +0000
+Message-ID: <spoof-02@attacker.example>
+
+Please process an urgent wire transfer of $48,500 to our new vendor account immediately.
