@@ -1,0 +1,21 @@
+Delivered-To: soc-analyst@securecorp.example
+Received: by mx-internal.securecorp.example with SMTP id abc123; Wed, 09 Dec 2026 11:00:05 +0000
+Authentication-Results: mx-gw.securecorp.example;
+	spf=pass (sender IP is 198.51.100.10) smtp.mailfrom=bounce@securecorp.example;
+	dkim=pass header.d=securecorp.example header.s=mail2026;
+	dmarc=pass (p=reject sp=reject) header.from=securecorp.example
+Received-SPF: pass (securecorp.example: domain of bounce@securecorp.example designates 198.51.100.10 as permitted sender)
+Return-Path: <bounce@securecorp.example>
+Received: from mail1.securecorp.example ([198.51.100.10])
+	by mx-gw.securecorp.example with ESMTPS; Wed, 09 Dec 2026 11:00:02 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=securecorp.example; s=mail2026; t=1765278000; h=from:to:subject:date:message-id; bh=TQxilCc15ce0KO8VCVzyD87nTshsYOhgQf9lFp9f5Lw=; b=y7THLylhgRHqzYUaJc5BTI6o7CHqUZsCkVDIG9o4Fbd+AkBptEvnWzkj/WdT1Pk3
+	V+qFSi6gaNoDNuCmWObUoptHdSk7tiXh15xPoAlUNdTr4FIm+A69yFJxBWYPU9j0
+	gdGwZhYu1j/yZxj0HmhcWbZWAbtCqUwPQhTKodWtl9N8jdEayLHpoqefM78sxn7t
+	yffr6nQ5hWIJZj6SSqfK8qZxwOy26eUXGW5IpOSCAlwnq5YNIpjim7upD7thiEm1
+	fOC1ahK1IvKikWX9reMyTuFjJIWtt0cXvca6fCfxZI3Q0G0XKkoNlFWBMl6wLMi1
+	e50mqlMMV+IGtbUDfphsHA==
+From: Security Operations <security@securecorp.example>
+To: SOC Analyst <soc-analyst@securecorp.example>
+Subject: Daily Threat Intelligence Digest
+Date: Wed, 09 Dec 2026 11:00:00 +0000
+Message-ID: <digest-05@securecorp.example>
